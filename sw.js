@@ -1,7 +1,7 @@
 // Offline support. With signal, every file comes fresh from the network; the saved
 // copy is only used when there's no signal (or the network takes over 3 seconds).
 // Bump CACHE after every change so phones replace their saved copy straight away.
-const CACHE = "spec-book-v5";
+const CACHE = "spec-book-v6";
 const FILES = ["./", "index.html", "drinks.js", "icons.js", "manifest.webmanifest", "icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {

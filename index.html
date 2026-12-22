@@ -155,9 +155,10 @@ const GLASSES = {
   wine:      {bowl: "M10 6H30Q31 21 20 21Q9 21 10 6Z", y: 11, extra: "M20 21V33M15 33H25"},
   shot:      {bowl: "M14 17H26L25 32H15Z", y: 20, extra: ""},
   mug:       {bowl: "M10 11H27V32H10Z", y: 14, extra: "M27 15H30Q33 15 33 18V24Q33 27 30 27H27"},
+  sling:     {bowl: "M14 4H26L24.5 29H15.5Z", y: 9, extra: "M20 29V34M15 34H25"},
   hurricane: {bowl: "M14 4H26Q23.5 12 27 18Q29.5 25 22 28H18Q10.5 25 13 18Q16.5 12 14 4Z", y: 9, extra: "M20 28V33M15 33H25"},
 };
-const GLASS_WORDS = [["irish coffee","mug"],["martini","martini"],["coupe","coupe"],["nick","coupe"],["margarita","coupe"],["rocks","rocks"],["highball","highball"],
+const GLASS_WORDS = [["irish coffee","mug"],["martini","martini"],["coupe","coupe"],["nick","coupe"],["margarita","coupe"],["rocks","rocks"],["highball","highball"],["sling","sling"],
   ["flute","flute"],["wine","wine"],["shot","shot"],["hurricane","hurricane"],["mug","mug"],["toddy","mug"]];
 function glassOf(d) {
   const g = d.glass.toLowerCase(); let best = ["rocks", 1e9];
