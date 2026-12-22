@@ -74,6 +74,14 @@ const ICONS = {
     <path d="M15 13v24" stroke="#f6c49a" stroke-width="3" stroke-linecap="round"/>
     ${[[21,18],[27,22],[22,28],[28,33],[20,36]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#a85a24"/>`).join("")}`,
 
+  no55: `
+    <circle cx="24" cy="24" r="21" fill="#17120e" stroke="#7a5418" stroke-width="1.2"/>
+    <circle cx="24" cy="24" r="17.5" fill="none" stroke="#f0c36a" stroke-width="1.3"/>
+    <circle cx="24" cy="24" r="15.6" fill="none" stroke="#f0c36a" stroke-width=".6"/>
+    <text x="24" y="17.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="6.4" font-style="italic" fill="#f0c36a">No.</text>
+    <text x="24" y="33.4" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#fbf1dc" letter-spacing="-.5">55</text>
+    <path d="M15 36.6h18" stroke="#f0c36a" stroke-width=".8"/>`,
+
   miniStout: shot([["#1e120a", 18, 41], ["#f3e6c8", 11, 18]]),
 
   b52: shot([["#4e2a14", 31, 41], ["#eadbb8", 21, 31], ["#e0902a", 11, 21]]),

@@ -63,7 +63,7 @@ const DRINKS = [
     ing: [[50, "Sling mix"], [100, "Pineapple juice"], [25, "Lime"], ["1 bar spoon", "Grenadine"], ["1 dash", "Angostura bitters"]],
   },
   {
-    name: "No.55 Signature", emoji: "🍊", color: "#f0a94a", list: "no55",
+    name: "No.55 Signature", icon: "no55", color: "#e8b04a", list: "no55",
     glass: "Highball", ice: "None", garnish: "Orange",
     method: "Shake & double strain",
     ing: [[50, "Havana Club 7yo"], [35, "Orange juice"], [15, "Egg white"], [15, "Lemon"], [15, "Pineapple syrup"], [15, "Cherry syrup"]],
