@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spec Book</title>
+<meta name="theme-color" content="#14110f">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Specs">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#14110f; --panel:#1e1a17; --line:#2e2824; --ink:#f4ede4; --dim:#a89c8f; --faint:#6f655c;
+  --amber:#f0a94a; --amber-ink:#1a1206; --warn:#e2b04a; --warn-bg:#2b2213;
+  --top: env(safe-area-inset-top); --bot: env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+/* ── header ── */
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(var(--top) + 14px) 16px 10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}
+.brand h1{margin:0;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.brand span{font-size:13px;color:var(--faint)}
+.search{position:relative}
+.search input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;padding:0 44px 0 44px;outline:none;-webkit-appearance:none;appearance:none}
+.search input:focus{border-color:var(--amber)}
+.search input::placeholder{color:var(--faint)}
+.search svg{position:absolute;left:14px;top:15px;width:20px;height:20px;stroke:var(--faint);fill:none;stroke-width:2.2;stroke-linecap:round}
+.search .clear{position:absolute;right:6px;top:6px;width:38px;height:38px;border-radius:10px;color:var(--dim);font-size:22px;line-height:38px;display:none}
+.search.has .clear{display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;padding:0 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line);color:var(--dim);font-size:14px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+
+/* ── list ── */
+main{padding:4px 0 calc(var(--bot) + 40px)}
+.group{margin:18px 18px 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 18px;border-bottom:1px solid var(--line)}
+.row:active{background:var(--panel)}
+.row .t{flex:1;min-width:0}
+.row .n{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:14px;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .star{color:var(--amber);font-size:16px}
+.row .chev{color:var(--faint);font-size:20px}
+.empty{padding:40px 24px;text-align:center;color:var(--dim)}
+.empty b{color:var(--ink)}
+
+/* ── detail ── */
+#detail{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateX(100%);transition:transform .22s ease;visibility:hidden}
+#detail.open{transform:none;visibility:visible}
+.bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--top) + 8px) 8px 8px;background:var(--bg)}
+.bar button{height:44px;min-width:44px;padding:0 12px;border-radius:12px;font-size:17px;color:var(--amber);font-weight:600}
+.bar .fav{font-size:24px}
+.card{padding:4px 20px calc(var(--bot) + 40px)}
+.card h2{font-size:32px;line-height:1.1;margin:4px 0 8px;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tag{font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--panel);color:var(--dim);border:1px solid var(--line)}
+.check{background:var(--warn-bg);border:1px solid #5a4620;color:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:18px}
+.ing{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
+.ing li{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.amt{flex:none;width:92px;text-align:right;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--amber);line-height:1}
+.amt small{font-size:13px;font-weight:600;color:var(--dim);margin-left:3px}
+.amt.word{font-size:16px;font-weight:700;padding-top:4px}
+.ing .what{font-size:19px;font-weight:500}
+.sec{margin:0 0 16px}
+.sec h3{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.sec p{margin:0;font-size:18px;line-height:1.45}
+.note{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:16px;color:var(--dim)}
+@media (min-width:700px){header,main,.card{max-width:640px;margin-left:auto;margin-right:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>Spec Book</h1><span id="count"></span></div>
+  <div class="search" id="searchBox">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Search a drink or ingredient" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <button class="clear" id="clear" aria-label="Clear search">×</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="list"></main>
+
+<section id="detail" aria-hidden="true">
+  <div class="bar">
+    <button id="back" aria-label="Back">‹ Back</button>
+    <button id="fav" class="fav" aria-label="Pin to the top">☆</button>
+  </div>
+  <div class="card" id="card"></div>
+</section>
+
+<script src="drinks.js"></script>
+<script>
+const LISTS = {no55: "No.55 menu", classic: "Off-menu", shot: "Shots", hot: "Hot drinks"};
+const FILTERS = [["all","All"],["pinned","★ Pinned"],["no55","No.55"],["classic","Off-menu"],["shot","Shots"],["hot","Hot"]];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’'.]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+
+const pins = new Set(JSON.parse(localStorage.getItem("pins") || "[]"));
+const savePins = () => localStorage.setItem("pins", JSON.stringify([...pins]));
+let filter = localStorage.getItem("filter") || "all";
+
+DRINKS.forEach((d, i) => {
+  d.id = norm(d.name).replace(/ /g, "-");
+  d._name = norm(d.name);
+  d._aka = norm(d.aka || "");
+  d._ing = norm(d.ing.map(x => x[1]).join(" "));
+  d._all = [d._name, d._aka, d._ing, norm(d.base || ""), norm(d.glass || "")].join(" ");
+  d._i = i;
+});
+
+function score(d, q) {
+  const toks = q.split(" ");
+  if (!toks.every(t => d._all.includes(t))) return -1;
+  const words = (d._name + " " + d._aka).split(" ");
+  if (d._name.startsWith(q)) return 0;
+  if ((" " + d._aka).includes(" " + q)) return 1;
+  if (toks.every(t => words.some(w => w.startsWith(t)))) return 2;
+  if (d._name.includes(q) || d._aka.includes(q)) return 3;
+  return 4; // ingredient match
+}
+
+function row(d) {
+  return `<button class="row" data-id="${d.id}">
+    <span class="t"><div class="n">${esc(d.name)}</div><div class="s">${esc(d.ing.filter(x => typeof x[0] === "number").slice(0,3).map(x => x[1].replace(/\s*\(.*\)/,"")).join(" · "))}</div></span>
+    ${pins.has(d.id) ? '<span class="star">★</span>' : ""}<span class="chev">›</span></button>`;
+}
+
+function render() {
+  const q = norm($("#q").value);
+  $("#searchBox").classList.toggle("has", !!$("#q").value);
+  let html = "";
+  if (q) {
+    const hits = DRINKS.map(d => [score(d, q), d]).filter(x => x[0] >= 0)
+      .sort((a, b) => a[0] - b[0] || a[1].name.localeCompare(b[1].name)).map(x => x[1]);
+    html = hits.length ? hits.map(row).join("")
+      : `<div class="empty">Nothing for <b>${esc($("#q").value)}</b>.<br>Add it to <b>drinks.js</b>, or ask Claude for the spec.</div>`;
+  } else {
+    const pinned = DRINKS.filter(d => pins.has(d.id)).sort((a, b) => a.name.localeCompare(b.name));
+    if (filter === "pinned") {
+      html = pinned.length ? pinned.map(row).join("") : `<div class="empty">Nothing pinned yet.<br>Open a drink and tap <b>☆</b> to keep it here.</div>`;
+    } else {
+      if (filter === "all" && pinned.length) html += `<div class="group">★ Pinned</div>` + pinned.map(row).join("");
+      for (const [key, label] of Object.entries(LISTS)) {
+        if (filter !== "all" && filter !== key) continue;
+        const ds = DRINKS.filter(d => d.list === key);
+        if (key !== "no55") ds.sort((a, b) => a.name.localeCompare(b.name));
+        html += `<div class="group">${label}</div>` + ds.map(row).join("");
+      }
+    }
+  }
+  $("#list").innerHTML = html;
+  $("#chips").innerHTML = FILTERS.map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${!q && filter === k}">${l}</button>`).join("");
+}
+
+function amount(a) {
+  if (typeof a === "number") return `<span class="amt">${a}<small>ml</small></span>`;
+  return `<span class="amt word">${esc(a)}</span>`;
+}
+
+let current = null;
+function show(id, push = true) {
+  const d = DRINKS.find(x => x.id === id);
+  if (!d) return;
+  current = d;
+  $("#card").innerHTML = `
+    <h2>${esc(d.name)}</h2>
+    <div class="meta">
+      <span class="tag">${esc(LISTS[d.list])}</span>
+      <span class="tag">${esc(d.glass)}</span>
+      <span class="tag">Ice: ${esc(d.ice)}</span>
+    </div>
+    ${d.check ? `<div class="check">Standard measures, not checked against the No.55 spec yet. Fix them in drinks.js.</div>` : ""}
+    <ul class="ing">${d.ing.map(([a, w]) => `<li>${amount(a)}<span class="what">${esc(w)}</span></li>`).join("")}</ul>
+    <div class="sec"><h3>Method</h3><p>${esc(d.method)}</p></div>
+    ${d.garnish ? `<div class="sec"><h3>Garnish</h3><p>${esc(d.garnish)}</p></div>` : ""}
+    ${d.aka ? `<div class="sec"><h3>Also asked for as</h3><p>${esc(d.aka)}</p></div>` : ""}
+    ${d.note ? `<div class="sec note">${esc(d.note)}</div>` : ""}`;
+  $("#fav").textContent = pins.has(d.id) ? "★" : "☆";
+  $("#detail").classList.add("open");
+  $("#detail").setAttribute("aria-hidden", "false");
+  $("#detail").scrollTop = 0;
+  document.activeElement && document.activeElement.blur();
+  if (push) history.pushState({id}, "", "#" + id);
+}
+function hide() {
+  current = null;
+  $("#detail").classList.remove("open");
+  $("#detail").setAttribute("aria-hidden", "true");
+}
+
+$("#list").addEventListener("click", e => { const r = e.target.closest(".row"); if (r) show(r.dataset.id); });
+$("#chips").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  filter = c.dataset.f; localStorage.setItem("filter", filter);
+  $("#q").value = ""; render(); window.scrollTo(0, 0);
+});
+$("#q").addEventListener("input", () => { render(); window.scrollTo(0, 0); });
+$("#q").addEventListener("keydown", e => {
+  if (e.key === "Enter") { const r = $("#list .row"); if (r) show(r.dataset.id); }
+});
+$("#clear").addEventListener("click", () => { $("#q").value = ""; render(); $("#q").focus(); });
+$("#back").addEventListener("click", () => history.state && history.state.id ? history.back() : (hide(), history.replaceState(null, "", location.pathname)));
+$("#fav").addEventListener("click", () => {
+  if (!current) return;
+  pins.has(current.id) ? pins.delete(current.id) : pins.add(current.id);
+  savePins(); $("#fav").textContent = pins.has(current.id) ? "★" : "☆"; render();
+});
+addEventListener("popstate", e => e.state && e.state.id ? show(e.state.id, false) : hide());
+addEventListener("keydown", e => { if (e.key === "Escape" && current) $("#back").click(); });
+
+$("#count").textContent = DRINKS.length + " drinks";
+render();
+if (location.hash.length > 1) { const id = location.hash.slice(1); history.replaceState(null, "", location.pathname); show(id); }
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
