@@ -269,7 +269,19 @@ $("#count").textContent = DRINKS.length + " drinks";
 render();
 if (location.hash.length > 1) { const id = location.hash.slice(1); history.replaceState(null, "", location.pathname); show(id); }
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+// Offline support. When a new version takes over, reload once to show it, and
+// look for updates whenever the app comes back to the front (iPhone resumes
+// home-screen apps instead of restarting them).
+if ("serviceWorker" in navigator) {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController && !reloaded) { reloaded = true; location.reload(); }
+  });
+  navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update(); });
+  });
+}
 </script>
 </body>
 </html>
