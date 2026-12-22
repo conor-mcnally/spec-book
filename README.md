@@ -8,3 +8,8 @@ Conor's cocktail cheat sheet for No.55: the house menu plus the off-menu drinks 
 - **After changing anything,** bump `CACHE` in `sw.js` (`spec-book-v2`, …) so phones fetch the new version. Phones pick it up the next time the app is opened (with signal).
 
 Preview locally: `python3 -m http.server 8765`, then open http://localhost:8765.
+
+## To do
+
+- [ ] Plain Margarita spec (the only drink still marked `check: true`)
+- [ ] Bar stock list, to drop the off-menu drinks the bar can't make
