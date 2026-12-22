@@ -47,9 +47,12 @@ main{padding:4px 0 calc(var(--bot) + 40px)}
 .row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 18px;border-bottom:1px solid var(--line)}
 .row:active{background:var(--panel)}
 .row .t{flex:1;min-width:0}
-.ico{flex:none;width:44px;height:44px;margin:-4px 0}
-.hero{width:84px;height:84px;margin:0 0 4px -10px;display:block}
-.ico .ln,.hero .ln{fill:none;stroke:#cfc4b6;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.tile{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:28px;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.tile.big{width:76px;height:76px;border-radius:20px;font-size:42px}
+.gl{flex:none;width:44px;height:44px;display:block;margin:-6px -6px -6px 0}
+.serve .g{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.serve .g p{margin:0}
+.gl .ln{fill:none;stroke:#cfc4b6;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .row .n{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .s{font-size:14px;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .star{color:var(--amber);font-size:16px}
@@ -64,9 +67,14 @@ main{padding:4px 0 calc(var(--bot) + 40px)}
 .bar button{height:44px;min-width:44px;padding:0 12px;border-radius:12px;font-size:17px;color:var(--amber);font-weight:600}
 .bar .fav{font-size:24px}
 .card{padding:4px 20px calc(var(--bot) + 40px)}
-.card h2{font-size:32px;line-height:1.1;margin:4px 0 8px;letter-spacing:-.01em}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.tag{font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--panel);color:var(--dim);border:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:16px;margin:4px 0 18px}
+.card h2{font-size:30px;line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
+.head .k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.serve{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.serve div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.serve .wide{grid-column:1/-1}
+.serve b{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.serve span{font-size:19px;font-weight:600;line-height:1.25}
 .check{background:var(--warn-bg);border:1px solid #5a4620;color:var(--warn);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:18px}
 .ing{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
 .ing li{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -147,8 +155,8 @@ const GLASSES = {
   mug:       {bowl: "M10 11H27V32H10Z", y: 14, extra: "M27 15H30Q33 15 33 18V24Q33 27 30 27H27"},
   hurricane: {bowl: "M14 4H26Q23.5 12 27 18Q29.5 25 22 28H18Q10.5 25 13 18Q16.5 12 14 4Z", y: 9, extra: "M20 28V33M15 33H25"},
 };
-const GLASS_WORDS = [["martini","martini"],["coupe","coupe"],["nick","coupe"],["margarita","coupe"],["rocks","rocks"],["highball","highball"],
-  ["flute","flute"],["wine","wine"],["shot","shot"],["hurricane","hurricane"],["mug","mug"],["toddy","mug"],["irish coffee","mug"]];
+const GLASS_WORDS = [["irish coffee","mug"],["martini","martini"],["coupe","coupe"],["nick","coupe"],["margarita","coupe"],["rocks","rocks"],["highball","highball"],
+  ["flute","flute"],["wine","wine"],["shot","shot"],["hurricane","hurricane"],["mug","mug"],["toddy","mug"]];
 function glassOf(d) {
   const g = d.glass.toLowerCase(); let best = ["rocks", 1e9];
   for (const [w, k] of GLASS_WORDS) { const i = g.indexOf(w); if (i >= 0 && i < best[1]) best = [k, i]; }
@@ -156,17 +164,20 @@ function glassOf(d) {
 }
 document.getElementById("glassDefs").innerHTML =
   Object.entries(GLASSES).map(([k, g]) => `<clipPath id="g-${k}"><path d="${g.bowl}"/></clipPath>`).join("");
-function glassIcon(d, cls = "ico") {
+function glassIcon(d, cls = "gl") {
   const k = glassOf(d), g = GLASSES[k], y = g.y;
-  const foam = d.foam ? `<rect x="0" y="${y}" width="40" height="${k === "shot" ? 4 : 3.5}" fill="${d.foam}"/>` : "";
   return `<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true"><g clip-path="url(#g-${k})">
-    <rect x="0" y="${y}" width="40" height="40" fill="${d.color || "#cfc4b6"}"/>${foam}</g>
+    <rect x="0" y="${y}" width="40" height="40" fill="${d.color || "#cfc4b6"}"/></g>
     <path class="ln" d="${g.bowl}"/>${g.extra ? `<path class="ln" d="${g.extra}"/>` : ""}</svg>`;
 }
 
+function tile(d, big = false) {
+  return `<span class="tile${big ? " big" : ""}" style="background:${d.color || "#5d544c"}" aria-hidden="true">${d.emoji || "🍸"}</span>`;
+}
+
 function row(d) {
-  return `<button class="row" data-id="${d.id}">${glassIcon(d)}
-    <span class="t"><div class="n">${esc(d.name)}</div><div class="s">${esc(d.ing.filter(x => typeof x[0] === "number").slice(0,3).map(x => x[1].replace(/\s*\(.*\)/,"")).join(" · "))}</div></span>
+  return `<button class="row" data-id="${d.id}">${tile(d)}
+    <span class="t"><div class="n">${esc(d.name)}</div><div class="s">${esc(d.glass)} · ${esc(d.garnish)}</div></span>
     ${pins.has(d.id) ? '<span class="star">★</span>' : ""}<span class="chev">›</span></button>`;
 }
 
@@ -208,17 +219,15 @@ function show(id, push = true) {
   if (!d) return;
   current = d;
   $("#card").innerHTML = `
-    ${glassIcon(d, "hero")}
-    <h2>${esc(d.name)}</h2>
-    <div class="meta">
-      <span class="tag">${esc(LISTS[d.list])}</span>
-      <span class="tag">${esc(d.glass)}</span>
-      <span class="tag">Ice: ${esc(d.ice)}</span>
+    <div class="head">${tile(d, true)}<div><h2>${esc(d.name)}</h2><div class="k">${esc(LISTS[d.list])}</div></div></div>
+    <div class="serve">
+      <div class="g"><p><b>Glass</b><span>${esc(d.glass)}</span></p>${glassIcon(d)}</div>
+      <div><b>Ice</b><span>${esc(d.ice)}</span></div>
+      <div class="wide"><b>Garnish</b><span>${esc(d.garnish || "None")}</span></div>
     </div>
     ${d.check ? `<div class="check">Standard measures, not checked against the No.55 spec yet. Fix them in drinks.js.</div>` : ""}
     <ul class="ing">${d.ing.map(([a, w]) => `<li>${amount(a)}<span class="what">${esc(w)}</span></li>`).join("")}</ul>
     <div class="sec"><h3>Method</h3><p>${esc(d.method)}</p></div>
-    ${d.garnish ? `<div class="sec"><h3>Garnish</h3><p>${esc(d.garnish)}</p></div>` : ""}
     ${d.aka ? `<div class="sec"><h3>Also asked for as</h3><p>${esc(d.aka)}</p></div>` : ""}
     ${d.note ? `<div class="sec note">${esc(d.note)}</div>` : ""}`;
   $("#fav").textContent = pins.has(d.id) ? "★" : "☆";
