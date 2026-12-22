@@ -1,7 +1,7 @@
 // Offline cache. Serves the saved copy instantly, then fetches a fresh one in
 // the background, so an update shows up the next time the app is opened.
-const CACHE = "spec-book-v3";
-const FILES = ["./", "index.html", "drinks.js", "manifest.webmanifest", "icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
+const CACHE = "spec-book-v4";
+const FILES = ["./", "index.html", "drinks.js", "icons.js", "manifest.webmanifest", "icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

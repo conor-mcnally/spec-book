@@ -48,6 +48,7 @@ main{padding:4px 0 calc(var(--bot) + 40px)}
 .row:active{background:var(--panel)}
 .row .t{flex:1;min-width:0}
 .tile{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:28px;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.tile .ic{width:80%;height:80%}
 .tile.big{width:76px;height:76px;border-radius:20px;font-size:42px}
 .gl{flex:none;width:44px;height:44px;display:block;margin:-6px -6px -6px 0}
 .serve .g{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -110,6 +111,7 @@ main{padding:4px 0 calc(var(--bot) + 40px)}
   <div class="card" id="card"></div>
 </section>
 
+<script src="icons.js"></script>
 <script src="drinks.js"></script>
 <script>
 const LISTS = {no55: "No.55 menu", classic: "Off-menu", shot: "Shots", hot: "Hot drinks"};
@@ -172,7 +174,7 @@ function glassIcon(d, cls = "gl") {
 }
 
 function tile(d, big = false) {
-  return `<span class="tile${big ? " big" : ""}" style="background:${d.color || "#5d544c"}" aria-hidden="true">${d.emoji || "🍸"}</span>`;
+  return `<span class="tile${big ? " big" : ""}" style="background:${d.color || "#5d544c"}" aria-hidden="true">${d.icon && ICONS[d.icon] ? `<svg viewBox="0 0 48 48" class="ic">${ICONS[d.icon]}</svg>` : (d.emoji || "🍸")}</span>`;
 }
 
 function row(d) {
