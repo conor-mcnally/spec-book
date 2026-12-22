@@ -47,6 +47,9 @@ main{padding:4px 0 calc(var(--bot) + 40px)}
 .row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 18px;border-bottom:1px solid var(--line)}
 .row:active{background:var(--panel)}
 .row .t{flex:1;min-width:0}
+.ico{flex:none;width:44px;height:44px;margin:-4px 0}
+.hero{width:84px;height:84px;margin:0 0 4px -10px;display:block}
+.ico .ln,.hero .ln{fill:none;stroke:#cfc4b6;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .row .n{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .s{font-size:14px;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .star{color:var(--amber);font-size:16px}
@@ -79,6 +82,7 @@ main{padding:4px 0 calc(var(--bot) + 40px)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="glassDefs"></defs></svg>
 <header>
   <div class="brand"><h1>Spec Book</h1><span id="count"></span></div>
   <div class="search" id="searchBox">
@@ -130,8 +134,38 @@ function score(d, q) {
   return 4; // ingredient match
 }
 
+// Glass outlines in a 40×40 box. bowl = the inside (liquid is clipped to it),
+// y = where the liquid starts, extra = stem, base or handle.
+const GLASSES = {
+  martini:   {bowl: "M7 9H33L20 23Z", y: 11, extra: "M20 23V33M14 33H26"},
+  coupe:     {bowl: "M8 10H32Q32 21 20 21Q8 21 8 10Z", y: 12, extra: "M20 21V33M14 33H26"},
+  rocks:     {bowl: "M9 15H31L30 32H10Z", y: 19, extra: ""},
+  highball:  {bowl: "M13 5H27L26 34H14Z", y: 10, extra: ""},
+  flute:     {bowl: "M16 4H24L23.5 19Q20 23 16.5 19Z", y: 7, extra: "M20 22V33M16 33H24"},
+  wine:      {bowl: "M10 6H30Q31 21 20 21Q9 21 10 6Z", y: 11, extra: "M20 21V33M15 33H25"},
+  shot:      {bowl: "M14 17H26L25 32H15Z", y: 20, extra: ""},
+  mug:       {bowl: "M10 11H27V32H10Z", y: 14, extra: "M27 15H30Q33 15 33 18V24Q33 27 30 27H27"},
+  hurricane: {bowl: "M14 4H26Q23.5 12 27 18Q29.5 25 22 28H18Q10.5 25 13 18Q16.5 12 14 4Z", y: 9, extra: "M20 28V33M15 33H25"},
+};
+const GLASS_WORDS = [["martini","martini"],["coupe","coupe"],["nick","coupe"],["margarita","coupe"],["rocks","rocks"],["highball","highball"],
+  ["flute","flute"],["wine","wine"],["shot","shot"],["hurricane","hurricane"],["mug","mug"],["toddy","mug"],["irish coffee","mug"]];
+function glassOf(d) {
+  const g = d.glass.toLowerCase(); let best = ["rocks", 1e9];
+  for (const [w, k] of GLASS_WORDS) { const i = g.indexOf(w); if (i >= 0 && i < best[1]) best = [k, i]; }
+  return best[0];
+}
+document.getElementById("glassDefs").innerHTML =
+  Object.entries(GLASSES).map(([k, g]) => `<clipPath id="g-${k}"><path d="${g.bowl}"/></clipPath>`).join("");
+function glassIcon(d, cls = "ico") {
+  const k = glassOf(d), g = GLASSES[k], y = g.y;
+  const foam = d.foam ? `<rect x="0" y="${y}" width="40" height="${k === "shot" ? 4 : 3.5}" fill="${d.foam}"/>` : "";
+  return `<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true"><g clip-path="url(#g-${k})">
+    <rect x="0" y="${y}" width="40" height="40" fill="${d.color || "#cfc4b6"}"/>${foam}</g>
+    <path class="ln" d="${g.bowl}"/>${g.extra ? `<path class="ln" d="${g.extra}"/>` : ""}</svg>`;
+}
+
 function row(d) {
-  return `<button class="row" data-id="${d.id}">
+  return `<button class="row" data-id="${d.id}">${glassIcon(d)}
     <span class="t"><div class="n">${esc(d.name)}</div><div class="s">${esc(d.ing.filter(x => typeof x[0] === "number").slice(0,3).map(x => x[1].replace(/\s*\(.*\)/,"")).join(" · "))}</div></span>
     ${pins.has(d.id) ? '<span class="star">★</span>' : ""}<span class="chev">›</span></button>`;
 }
@@ -174,6 +208,7 @@ function show(id, push = true) {
   if (!d) return;
   current = d;
   $("#card").innerHTML = `
+    ${glassIcon(d, "hero")}
     <h2>${esc(d.name)}</h2>
     <div class="meta">
       <span class="tag">${esc(LISTS[d.list])}</span>
