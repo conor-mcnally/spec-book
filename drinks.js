@@ -35,8 +35,8 @@ const DRINKS = [
   {
     name: "Blackberry Bramble", icon: "blackberry", color: "#c39be0", list: "no55", aka: "Bramble",
     glass: "Rocks", ice: "Cubed", garnish: "Lemon & blackberry",
-    method: "Build: muddle the blackberries first",
-    ing: [["2–3", "Blackberries, muddled"], [35, "Beefeater gin"], [15, "Crème de mûre"], [25, "Lemon"], [15, "Sugar syrup"]],
+    method: "Build: muddle the blackberry first",
+    ing: [["1", "Blackberry, muddled"], [35, "Beefeater gin"], [15, "Crème de mûre"], [25, "Lemon"], [15, "Sugar syrup"]],
   },
   {
     name: "Old Fashioned", icon: "orangeTwist", color: "#c77c32", list: "no55",
